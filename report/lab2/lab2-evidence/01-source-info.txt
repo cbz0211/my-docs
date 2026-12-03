@@ -1,0 +1,83 @@
+# 实践课2 源码信息
+记录时间: 2026-12-03 18:01 +0800
+
+小组仓库: https://github.com/star091221/pi-hunnu-2026
+clone URL: https://github.com/star091221/pi-hunnu-2026.git
+分支: main
+提交: c3cc91632d0a1950fb122605b190233f2aa0006e
+目录树 SHA: e2880b178f119082bd4cd5e7ded30dcd546f5662
+提交说明: feat(p2): ordered file pills in the composer, files marked in place for the model
+
+## 获取方式
+标准 git clone 已完成。此前网络故障期间曾通过 codeload 下载同一提交源码包用于提前分析；网络恢复后已重新 clone，并核对本地 .git 元数据。
+早期 codeload 地址:
+https://codeload.github.com/star091221/pi-hunnu-2026/tar.gz/c3cc91632d0a1950fb122605b190233f2aa0006e
+
+## 实际执行
+cd C:\Users\lenovo\WorkBuddy\2026-11-26-14-53-54
+git clone --branch main https://github.com/star091221/pi-hunnu-2026.git pi-hunnu-2026-git
+cd pi-hunnu-2026-git
+
+## 本地仓库回读
+Get-Location:
+C:\Users\lenovo\WorkBuddy\2026-11-26-14-53-54\pi-hunnu-2026-git
+
+git remote -v:
+origin  https://github.com/star091221/pi-hunnu-2026.git (fetch)
+origin  https://github.com/star091221/pi-hunnu-2026.git (push)
+
+git branch --show-current:
+main
+
+git rev-parse HEAD:
+c3cc91632d0a1950fb122605b190233f2aa0006e
+
+git rev-parse HEAD^{tree}:
+e2880b178f119082bd4cd5e7ded30dcd546f5662
+
+git status --short:
+（无输出，工作区干净）
+
+## 顶层目录
+.github
+.husky
+.pi
+AGENTS.md
+CONTRIBUTING.md
+LICENSE
+README.md
+SECURITY.md
+apps
+biome.json
+flake.lock
+flake.nix
+nix
+package-lock.json
+package.json
+packages
+pi-test.bat
+pi-test.ps1
+pi-test.sh
+scripts
+test.sh
+tsconfig.base.json
+tsconfig.json
+vitest.base.ts
+
+## packages
+agent
+ai
+chord
+codemode
+coding-agent
+durable
+env
+evals
+mcp
+schema
+telemetry
+tui
+
+## 有效截图
+S1-clone-success.png
+S1-source-directory.png

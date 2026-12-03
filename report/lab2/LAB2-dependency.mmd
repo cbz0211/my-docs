@@ -1,0 +1,62 @@
+flowchart TB
+  subgraph L5["产品入口"]
+    coding-agent["coding-agent<br/>Pi CLI / SDK"]
+  end
+
+  subgraph L4["Agent 编排与执行环境"]
+    agent["agent<br/>通用 Agent 运行时"]
+    env["env<br/>远程执行环境"]
+  end
+
+  subgraph L3["持久化 Harness"]
+    durable["durable<br/>持久化 Agent Harness"]
+  end
+
+  subgraph L2["模型、运行时、协议与 UI"]
+    ai["ai<br/>统一 LLM 访问层"]
+    chord["chord<br/>跨进程对象运行时"]
+    codemode["codemode<br/>QuickJS/WASM 沙箱"]
+    mcp["mcp<br/>MCP 客户端"]
+    tui["tui<br/>终端 UI 框架"]
+  end
+
+  subgraph L1["基础契约与工具"]
+    telemetry["telemetry<br/>遥测契约与工具"]
+    schema["schema<br/>JSON Schema 构建与校验"]
+  end
+
+  %% 箭头方向：使用方 -> 被依赖方；仅表示 package.json dependencies 中的直接内部依赖
+  coding-agent --> agent
+  coding-agent --> ai
+  coding-agent --> codemode
+  coding-agent --> mcp
+  coding-agent --> tui
+
+  agent --> ai
+  agent --> schema
+
+  env --> durable
+  env --> chord
+
+  durable --> chord
+  durable --> ai
+  durable --> codemode
+  durable --> schema
+  durable --> telemetry
+
+  ai --> schema
+  ai --> telemetry
+
+  chord --> schema
+  chord --> telemetry
+
+  classDef foundation fill:#fff4cc,stroke:#c58b00,color:#3d2b00;
+  classDef service fill:#e8f1ff,stroke:#3b6ea8,color:#102a43;
+  classDef persistence fill:#e9f7ef,stroke:#2f855a,color:#143322;
+  classDef orchestration fill:#f3e8ff,stroke:#805ad5,color:#2d1a4d;
+  classDef product fill:#ffe8e8,stroke:#c53030,color:#4a1414;
+  class telemetry,schema foundation;
+  class ai,chord,codemode,mcp,tui service;
+  class durable persistence;
+  class agent,env orchestration;
+  class coding-agent product;

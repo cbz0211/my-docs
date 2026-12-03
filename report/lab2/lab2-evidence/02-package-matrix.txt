@@ -1,0 +1,40 @@
+# 11 个模块直接内部依赖矩阵
+[telemetry] @earendil-works/pi-telemetry
+build: tsc -p tsconfig.build.json
+
+[schema] @earendil-works/pi-schema
+build: tsc -p tsconfig.build.json
+
+[chord] @earendil-works/chord
+build: tsc -p tsconfig.build.json
+dependencies: @earendil-works/pi-schema, @earendil-works/pi-telemetry
+
+[tui] @earendil-works/pi-tui
+build: tsc -p tsconfig.build.json
+
+[codemode] @earendil-works/pi-codemode
+build: tsc -p tsconfig.build.json
+
+[mcp] @earendil-works/pi-mcp
+build: tsc -p tsconfig.build.json
+
+[ai] @earendil-works/pi-ai
+build: npm run generate-models && npm run build:offline
+dependencies: @earendil-works/pi-schema, @earendil-works/pi-telemetry
+
+[durable] @earendil-works/pi-durable
+build: tsc -p tsconfig.build.json
+dependencies: @earendil-works/chord, @earendil-works/pi-ai, @earendil-works/pi-codemode, @earendil-works/pi-schema, @earendil-works/pi-telemetry
+
+[env] @earendil-works/pi-env
+build: tsc -p tsconfig.build.json
+dependencies: @earendil-works/chord, @earendil-works/pi-durable
+
+[agent] @earendil-works/pi-agent-core
+build: tsc -p tsconfig.build.json
+dependencies: @earendil-works/pi-ai, @earendil-works/pi-schema
+
+[coding-agent] @earendil-works/pi-coding-agent
+build: npm run build:unbundled && node ../../scripts/build-coding-agent-bundle.mjs
+dependencies: @earendil-works/pi-agent-core, @earendil-works/pi-ai, @earendil-works/pi-codemode, @earendil-works/pi-mcp, @earendil-works/pi-tui
+
