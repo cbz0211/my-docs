@@ -4,6 +4,7 @@
 
 - [实践项目2：通过 GitHub Actions 自动部署静态文档到 GitHub Pages](README.md)
 - [实践课2：组织建仓与源码分析 bingzhu chen](lab2/LAB2-REPORT.md)
+- [实践课3：Pi Agent源码安装与编译 bingzhu chen](lab3/LAB3-REPORT.md)
 
 ---
 
