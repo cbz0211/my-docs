@@ -184,5 +184,5 @@ flowchart LR
 - [x] S4：`node .\packages\coding-agent\dist\cli.js` 启动成功；
 - [x] S5：会话 A 输入、回复、日志；
 - [x] S6：会话 B 输入、read 记录、实验代号、回复、完整日志；
-- [ ] 将 `practice-04.md` 与截图提交到个人仓库；
+- [x] 将 `practice-04.md` 与截图提交到个人仓库（提交 `f1700ff`）；
 - [ ] 创建 Issue：`实践课4：Pi Agent模型调用与运行流程 bingzhu chen`，正文附个人报告链接和小组仓库链接。
