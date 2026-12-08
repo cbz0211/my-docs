@@ -1,0 +1,12 @@
+flowchart LR
+    U["用户"] -->|输入指令| C["coding-agent<br/>CLI / 会话管理 / read 工具"]
+    C -->|Agent 配置与消息上下文| A["agent<br/>Agent 循环"]
+    A -->|模型、消息、工具定义| AI["ai<br/>streamFunction / Provider 适配"]
+    AI -->|API 请求| R["远程模型服务"]
+    R -->|流式响应：文本或工具调用| AI
+    AI -->|流式事件| A
+    A -->|执行工具调用| C
+    C -->|工具结果消息| A
+    A -->|把工具结果写入上下文并继续循环| A
+    A -->|最终回复| C
+    C -->|显示回复| U
